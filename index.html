@@ -76,11 +76,6 @@ $.getJSON( "test.json", function( data ) {
     modalContent+="<p class=\"item-intro text-muted\">"+val+"</p>";
     modalContent+="<img class=\"img-fluid d-block mx-auto\" src=\"img/portfolio/"+imgId+"-full.jpg\" alt=\""+imgId+"-full.jpg\">";
     modalContent+="<p>"+val+"</p>";
-    modalContent+="<ul class=\"list-inline\">";
-    modalContent+="<li>Date: January 2017</li>";
-    modalContent+="<li>Client: Window</li>";
-    modalContent+="<li>Category: Photography</li>";
-    modalContent+="</ul>";
     modalContent+="<button class=\"btn btn-primary\" data-dismiss=\"modal\" type=\"button\">";
     modalContent+="<i class=\"fas fa-times\"></i>";
     modalContent+="Close Project</button>";
@@ -98,6 +93,8 @@ $.getJSON( "test.json", function( data ) {
   });
  
   document.getElementById("portfolioContent").innerHTML += htmlContent;
+  // Show the newest art first: everything after the original 27 drawings
+  $("#portfolioContent").prepend($("#portfolioContent > div").slice(27));
   document.getElementById("modalContent").innerHTML += modalContent;
 });
 
